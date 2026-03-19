@@ -1,6 +1,7 @@
 // frontend/src/pages/BlogList.js
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE } from '../config';
 
 const BlogList = () => {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ const BlogList = () => {
 
     const fetchBlogs = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/blogs');
+        const res = await fetch(`${API_BASE}/api/blogs`);
         const data = await res.json();
         setPosts(data);
       } catch (err) {
@@ -28,7 +29,7 @@ const BlogList = () => {
     if (!window.confirm('Delete this blog?')) return;
     try {
       const token = localStorage.getItem('hostToken');
-      const res = await fetch(`http://localhost:5000/api/blogs/${id}`, {
+      const res = await fetch(`${API_BASE}/api/blogs/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -77,7 +78,7 @@ const BlogList = () => {
               {post.imageUrl && (
                 <div className="pp-blog-card-image-wrap">
                   <img
-                    src={`http://localhost:5000${post.imageUrl}`}
+                    src={`${API_BASE}${post.imageUrl}`}
                     alt={post.title}
                     className="pp-blog-card-image"
                   />

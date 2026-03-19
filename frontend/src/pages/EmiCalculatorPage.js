@@ -1,125 +1,124 @@
 import React, { useState } from 'react';
 
 const EmiCalculatorPage = () => {
-  const [amount, setAmount] = useState(8000000); // 80,00,000
-  const [years, setYears] = useState(30);
-  const [rate, setRate] = useState(7.1);
+  const [amount, setAmount] = useState(5000000);   // 50L
+  const [rate, setRate] = useState(8.5);          // annual %
+  const [years, setYears] = useState(20);
+  const [emi, setEmi] = useState(null);
+  const [totalInterest, setTotalInterest] = useState(null);
+  const [totalAmount, setTotalAmount] = useState(null);
 
-  const monthlyRate = rate / 12 / 100;
-  const months = years * 12;
+  const handleCalculate = (e) => {
+    e.preventDefault();
 
-  let emi = 0;
-  if (amount > 0 && rate > 0 && years > 0 && Number.isFinite(monthlyRate)) {
-    const pow = Math.pow(1 + monthlyRate, months);
-    emi = (amount * monthlyRate * pow) / (pow - 1);
-  }
+    const principal = Number(amount);
+    const annualRate = Number(rate);
+    const tenureYears = Number(years);
 
-  const totalPayment = emi * months;
-  const totalInterest = totalPayment - amount;
+    if (!principal || !annualRate || !tenureYears) {
+      setEmi(null);
+      setTotalInterest(null);
+      setTotalAmount(null);
+      return;
+    }
 
-  const safeEmi = Number.isFinite(emi) ? emi : 0;
-  const safeInterest = Number.isFinite(totalInterest) ? totalInterest : 0;
+    const r = annualRate / 12 / 100;               // monthly rate
+    const n = tenureYears * 12;                   // months
+    const emiValue =
+      (principal * r * Math.pow(1 + r, n)) /
+      (Math.pow(1 + r, n) - 1);                    // standard EMI formula [web:384][web:387]
 
-  const handleRecalculate = () => {
-    console.log('Recalculate clicked', { amount, years, rate });
+    const total = emiValue * n;
+    const interest = total - principal;
+
+    setEmi(Math.round(emiValue));
+    setTotalAmount(Math.round(total));
+    setTotalInterest(Math.round(interest));
   };
 
   return (
-    <main className="mb-section">
-      <h1 className="mb-emi-title">Home Loan EMI Calculator</h1>
-      <p className="mb-emi-sub">
-        Home Loan EMI Calculator provides an instant estimate of your EMI by
-        using your loan amount, interest rate and loan tenure.
-      </p>
-
-      <div className="mb-emi-main-card">
-        {/* left panel: form */}
-        <div className="mb-emi-form">
-          <h2 className="mb-emi-logo">propertyLoans</h2>
-
-          <label className="mb-emi-label">
-            Loan Amount
-            <input
-              type="number"
-              className="mb-emi-input"
-              value={amount}
-              onChange={(e) => setAmount(Number(e.target.value))}
-            />
-          </label>
-
-          <label className="mb-emi-label">
-            Loan Tenure (years)
-            <select
-              className="mb-emi-input"
-              value={years}
-              onChange={(e) => setYears(Number(e.target.value))}
-            >
-              {[5, 10, 15, 20, 25, 30].map((y) => (
-                <option key={y} value={y}>
-                  {y} yrs
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="mb-emi-label">
-            Interest Rate % (p.a.)
-            <input
-              type="number"
-              step="0.1"
-              className="mb-emi-input"
-              value={rate}
-              onChange={(e) => setRate(Number(e.target.value))}
-            />
-          </label>
-
-          <button
-            className="mb-btn-primary mb-emi-button"
-            type="button"
-            onClick={handleRecalculate}
-          >
-            Recalculate Your EMI
-          </button>
+    <section className="pp-page pp-emi">
+      <div className="pp-page-inner pp-emi-layout">
+        {/* Left: explainer */}
+        <div className="pp-emi-intro">
+          <p className="pp-blogs-kicker">Tools</p>
+          <h1 className="pp-emi-title">Home Loan EMI Calculator</h1>
+          <p className="pp-emi-subtitle">
+            Estimate your monthly EMI for home loans and plan your purchase
+            confidently before you shortlist properties.
+          </p>
+          <ul className="pp-emi-bullets">
+            <li>Supports any loan amount, interest rate, and tenure.</li>
+            <li>Shows total interest outgo and overall payment.</li>
+            <li>Use it while browsing listings to check affordability.</li>
+          </ul>
         </div>
 
-        {/* right panel: summary */}
-        <div className="mb-emi-summary">
-          <h2 className="mb-emi-summary-title">
-            You are Eligible for EMI Amount{' '}
-            <span className="mb-emi-amount">
-              ₹{Math.round(safeEmi).toLocaleString('en-IN')}
-            </span>
-          </h2>
+        {/* Right: card */}
+        <div className="pp-emi-card">
+          <form onSubmit={handleCalculate} className="pp-form">
+            <div className="pp-form-group">
+              <label>Loan amount (₹)</label>
+              <input
+                type="number"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                min="1"
+              />
+            </div>
 
-          <div className="mb-emi-split">
-            <div className="mb-emi-chip">
-              <span className="mb-emi-dot mb-emi-dot-principal" />
-              <div>
-                <div className="mb-emi-chip-label">Principal Amount</div>
-                <div className="mb-emi-chip-value">
-                  ₹{amount.toLocaleString('en-IN')}
-                </div>
+            <div className="pp-form-row">
+              <div className="pp-form-group">
+                <label>Interest rate (% p.a.)</label>
+                <input
+                  type="number"
+                  value={rate}
+                  onChange={(e) => setRate(e.target.value)}
+                  min="1"
+                  max="20"
+                  step="0.1"
+                />
+              </div>
+
+              <div className="pp-form-group">
+                <label>Tenure (years)</label>
+                <input
+                  type="number"
+                  value={years}
+                  onChange={(e) => setYears(e.target.value)}
+                  min="1"
+                  max="40"
+                />
               </div>
             </div>
 
-            <div className="mb-emi-chip">
-              <span className="mb-emi-dot mb-emi-dot-interest" />
-              <div>
-                <div className="mb-emi-chip-label">Interest Amount</div>
-                <div className="mb-emi-chip-value">
-                  ₹{Math.round(safeInterest).toLocaleString('en-IN')}
-                </div>
+            <button
+              type="submit"
+              className="pp-hero-cta pp-hero-cta--primary pp-emi-submit"
+            >
+              Calculate EMI
+            </button>
+          </form>
+
+          {emi && (
+            <div className="pp-emi-result">
+              <div className="pp-emi-result-row">
+                <span>Monthly EMI</span>
+                <strong>₹{emi.toLocaleString('en-IN')}</strong>
+              </div>
+              <div className="pp-emi-result-row">
+                <span>Total interest</span>
+                <span>₹{totalInterest.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="pp-emi-result-row">
+                <span>Total payment (principal + interest)</span>
+                <span>₹{totalAmount.toLocaleString('en-IN')}</span>
               </div>
             </div>
-          </div>
-
-          <p className="mb-emi-note">
-            This is an indicative EMI based on the values entered. Actual
-            eligibility may vary as per bank policies.
-          </p>
+          )}
         </div>
       </div>
-    </main>
+    </section>
   );
 };
 

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Link } from 'react-router-dom';
 
 
 const Header = () => {
@@ -291,8 +290,24 @@ const Header = () => {
                   <div className="pp-mega-block pp-mega-block-col">
                     <h4>Tools</h4>
                     <ul>
-                      <li>EMI</li>
-                      <li>ROI</li>
+                      <li>
+                        <button
+                          type="button"
+                          className="pp-mega-link-button"
+                          onClick={() => navigate('/tools/emi')}
+                        >
+                          EMI
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          className="pp-mega-link-button"
+                          onClick={() => navigate('/tools/roi')}
+                        >
+                          ROI
+                        </button>
+                      </li>
                       <li>Rental Yield</li>
                       <li>Vastu</li>
                     </ul>

@@ -971,243 +971,6 @@ body {
   }
 }
 
-/* PopularSearchSection */
-
-.mb-tabs-row {
-  display: flex;
-  gap: 24px;
-  margin-top: 12px;
-  margin-bottom: 12px;
-}
-
-.mb-tab-pill {
-  border: none;
-  background: transparent;
-  font-size: 16px;
-  padding-bottom: 6px;
-  cursor: pointer;
-  position: relative;
-  color: #555;
-}
-
-.mb-tab-pill.active {
-  color: #e53935;
-  font-weight: 600;
-}
-
-.mb-tab-pill.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 30px;
-  height: 3px;
-  border-radius: 2px;
-  background-color: #ffc107;
-}
-
-.mb-popular-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 16px;
-}
-
-.mb-popular-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.mb-popular-list {
-  list-style: none;
-  font-size: 14px;
-  color: #444;
-}
-
-.mb-popular-item {
-  margin-bottom: 6px;
-  cursor: pointer;
-}
-
-.mb-popular-item:hover {
-  color: #e53935;
-  text-decoration: underline;
-}
-
-@media (max-width: 992px) {
-  .mb-popular-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* RealEstateGuide */
-
-.mb-guide-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 16px;
-}
-
-.mb-guide-card {
-  background-color: #ffffff;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  padding: 16px 18px 18px;
-}
-
-.mb-guide-title {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.mb-guide-sub {
-  font-size: 13px;
-  color: #777;
-  margin-bottom: 12px;
-}
-
-.mb-guide-video-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.mb-guide-video {
-  flex: 1;
-  height: 140px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #eceff1, #cfd8dc);
-}
-
-.mb-guide-list {
-  list-style: none;
-  font-size: 14px;
-  color: #444;
-}
-
-.mb-guide-list li {
-  margin-bottom: 8px;
-}
-
-.mb-link-button {
-  margin-top: 8px;
-  border: none;
-  background: none;
-  color: #e53935;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.mb-link-button:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 992px) {
-  .mb-guide-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* AdviceToolsSection */
-
-.mb-tools-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 16px;
-}
-
-.mb-tool-card {
-  background-color: #ffffff;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-}
-
-.mb-tool-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  margin-bottom: 12px;
-}
-
-.mb-tool-title {
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.mb-tool-text {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 10px;
-}
-
-@media (max-width: 992px) {
-  .mb-tools-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* TopProjectsSection */
-
-.mb-section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.mb-projects-row {
-  display: flex;
-  gap: 16px;
-  margin-top: 16px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-}
-
-.mb-project-card {
-  min-width: 260px;
-  max-width: 280px;
-  background-color: #ffffff;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #e0e0e0;
-  flex-shrink: 0;
-}
-
-.mb-project-img {
-  height: 170px;
-  background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
-}
-
-.mb-project-body {
-  padding: 12px 14px 14px;
-}
-
-.mb-project-name {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.mb-project-loc {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 6px;
-}
-
-.mb-project-price {
-  font-size: 14px;
-  font-weight: 600;
-}
-
 /* === Scroll-in animation for sections === */
 .mb-fade-section {
   opacity: 0;
@@ -1535,131 +1298,88 @@ body {
 
 /* EMI page */
 
-.mb-emi-title {
-  font-size: 26px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.mb-emi-sub {
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 24px;
-}
-
-.mb-emi-main-card {
+.pp-emi-layout {
   display: grid;
-  grid-template-columns: 1.1fr 1.2fr;
-  gap: 24px;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 24px 24px 28px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  align-items: flex-start;
 }
 
-.mb-emi-form {
-  border-right: 1px solid #e0e0e0;
-  padding-right: 24px;
-}
-
-.mb-emi-logo {
-  font-size: 20px;
+.pp-emi-title {
+  font-size: 2rem;
   font-weight: 700;
-  color: var(--mb-red);
-  margin-bottom: 16px;
+  margin-bottom: 0.4rem;
 }
 
-.mb-emi-label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 12px;
+.pp-emi-subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+  max-width: 520px;
+  margin-bottom: 1rem;
 }
 
-.mb-emi-input {
-  margin-top: 4px;
-  width: 100%;
-  border-radius: 4px;
-  border: 1px solid #d0d0d0;
-  padding: 10px 12px;
-  font-size: 14px;
-}
-
-.mb-emi-radio-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  margin: 16px 0;
-}
-
-.mb-emi-radio-row label {
-  margin-right: 12px;
-}
-
-.mb-emi-button {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.mb-emi-summary {
-  background: #f3fafc;
-  border-radius: 10px;
-  padding: 18px 20px;
-}
-
-.mb-emi-summary-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.mb-emi-amount {
-  font-size: 22px;
-  font-weight: 700;
-  margin-left: 4px;
-}
-
-.mb-emi-split {
+.pp-emi-bullets {
+  list-style: disc;
+  padding-left: 1.2rem;
+  color: #4b5563;
+  font-size: 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 0.25rem;
 }
 
-.mb-emi-chip {
+/* Card */
+.pp-emi-card {
+  padding: 1.6rem 1.8rem;
+  border-radius: 1.2rem;
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+  color: #e5e7eb;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.pp-form-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 1rem;
 }
 
-.mb-emi-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
+.pp-emi-submit {
+  margin-top: 0.8rem;
+  width: 100%;
 }
 
-.mb-emi-dot-principal {
-  background-color: #00897b;
+/* Results */
+.pp-emi-result {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
-.mb-emi-dot-interest {
-  background-color: #ffa000;
+.pp-emi-result-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
 }
 
-.mb-emi-chip-label {
-  font-size: 12px;
-  color: #555;
+.pp-emi-result-row strong {
+  font-size: 1.1rem;
 }
 
-.mb-emi-chip-value {
-  font-size: 14px;
-  font-weight: 600;
+.pp-field-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: #9ca3af;
 }
 
-.mb-emi-note {
-  font-size: 12px;
-  color: #777;
+/* Responsive */
+@media (max-width: 900px) {
+  .pp-emi-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* responsive EMI layout */

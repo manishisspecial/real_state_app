@@ -2,21 +2,18 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const cards = [
-  { key: 'emi', title: 'EMI Calculator', text: 'Know how much you will have to pay every month on your loan.' },
-  { key: 'offers', title: 'Best Home Loan Offers', text: 'Get the best bank offers curated just for your profile.' },
-  { key: 'interiors', title: 'Interiors Budget Estimator', text: 'Estimate your interior budget before you start.' },
-  { key: 'rates', title: 'Rates & Trends', text: 'Know all about property rates & trends in your city.' }
+  { key: 'emi', title: 'EMI Calculator', text: 'Know how much you will have to pay every month on your loan.', path: '/tools/emi' },
+  { key: 'roi', title: 'Rental ROI Calculator', text: 'Estimate yearly return on a rental property.', path: '/tools/roi' },
+  { key: 'offers', title: 'Best Home Loan Offers', text: 'Get the best bank offers curated just for your profile.', path: null },
+  { key: 'interiors', title: 'Interiors Budget Estimator', text: 'Estimate your interior budget before you start.', path: null },
+  { key: 'rates', title: 'Rates & Trends', text: 'Know all about property rates & trends in your city.', path: null }
 ];
 
 const AdviceToolsSection = () => {
   const navigate = useNavigate();
 
-  const handleClick = (key) => {
-    if (key === 'emi') {
-      // go to EMI calculator page
-      navigate('/emi-calculator');
-    }
-    // add more routes for other cards later if needed
+  const handleClick = (key, path) => {
+    if (path) navigate(path);
   };
 
   return (
@@ -31,7 +28,7 @@ const AdviceToolsSection = () => {
             <button
               className="mb-link-button"
               type="button"
-              onClick={() => handleClick(card.key)}
+              onClick={() => handleClick(card.key, card.path)}
             >
               View now →
             </button>

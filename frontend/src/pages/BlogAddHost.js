@@ -1,6 +1,7 @@
 // frontend/src/pages/BlogAddHost.js
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE } from '../config';
 
 const BlogAddHost = () => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const BlogAddHost = () => {
     setMessage('');
 
     try {
-      const res = await fetch('http://localhost:5000/api/auth/host/login', {
+      const res = await fetch(`${API_BASE}/api/auth/host/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginForm),
@@ -72,7 +73,7 @@ const BlogAddHost = () => {
         formData.append('image', imageFile);
       }
 
-      const res = await fetch('http://localhost:5000/api/blogs', {
+      const res = await fetch(`${API_BASE}/api/blogs`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,

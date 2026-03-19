@@ -1,6 +1,7 @@
 // frontend/src/pages/BlogDetail.js
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { API_BASE } from '../config';
 
 const BlogDetail = () => {
   const { id } = useParams();
@@ -13,7 +14,7 @@ const BlogDetail = () => {
       try {
         setState({ loading: true, error: '' });
 
-        const res = await fetch(`http://localhost:5000/api/blogs/${id}`);
+        const res = await fetch(`${API_BASE}/api/blogs/${id}`);
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           throw new Error(data.message || 'Blog not found');
@@ -65,7 +66,7 @@ const BlogDetail = () => {
         {post.imageUrl && (
           <div className="pp-blog-detail-image-wrap">
             <img
-              src={`http://localhost:5000${post.imageUrl}`}
+              src={`${API_BASE}${post.imageUrl}`}
               alt={post.title}
               className="pp-blog-detail-image"
             />
